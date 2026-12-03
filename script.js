@@ -11,6 +11,7 @@ async function carregaritens() {
         tabela.innerHTML = "";
         itens.forEach(item => {
             const tr = document.createElement("tr");
+
             const botaoacao = item.status === "disponivel"
                 ? `<button onclick = "devolveritem(${item.id})">devolver</button>`
                 : `<span>retirado por: <b>${item.retirado_por}</b></span>`;
@@ -37,7 +38,7 @@ async function carregaritens() {
 async function cadastraritem(evento) {
     evento.preventdefault();
 
-    const novoitem = {
+    const novoItem = {
         titulo: document.getElementById("titulo").value,
         descricao: document.getElementById("descricao").value,
         local_encontrado: document.getElementById("local_encontrado").value,
@@ -63,9 +64,9 @@ async function devolveritem(id) {
     if (!nomepessoa) return;
 
     const resposta = await fetch(`${api_url}/${id}/devolver`, {
-    method: "put",
-    heards: {"content-type": "application/json"},
-    body: JSON.stringify({retirado_por: nomepessoa})
+        method: "put",
+        heards: { "content-type": "application/json" },
+        body: JSON.stringify({ retirado_por: nomepessoa })
     });
 
     if (resposta.ok) {
@@ -77,14 +78,14 @@ async function devolveritem(id) {
 
 async function deletaritem(id) {
     if (!confirm("tem certeza que deseja excluir este registro?")) return;
-    
-    const resposta = await fetch (`${api_url}/${id}`,{
+
+    const resposta = await fetch(`${api_url}/${id}`, {
         method: "DELETE"
     });
 
-    if(resposta.ok) {
+    if (resposta.ok) {
         carregaritens();
-    } else{
+    } else {
         alert("erro ao excluir item.");
     }
 }

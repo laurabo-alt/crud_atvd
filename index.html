@@ -6,7 +6,8 @@
     <title>Achados e perdidos - escola</title>
     <style>
         body{ font-family: arial, sans-serif; max-width: 900px; margin:30px auto; padding: 0 15px;}
-        form{display: grid; gap: 10px; background:#f4f6f9; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
+        form{display: grid; gap: 10px; background:#f4f6f9; padding: 15px; border-radius: 8px; 
+        margin-bottom: 25px; }
         input, button{padding: 8px; font-size:14px;}
         button{cursor: pointer; background: #0f2c59; color:white; border: none; border-radius: 4px;}
         table{width:100%; border-collapse: collapse;}
@@ -15,7 +16,7 @@
     </style>
 </head>
 <body>
-    <h1> ssitema de achados e perdidos</h1>
+    <h1> Sitema de Achados e Perdidos</h1>
     <from id="from-cadastro">
     <h3>cadastrar novo item encontrado</h3>
     <input type="text" id="titulo" placeholder="titulo do item (ex:garrafa azul)" required>
@@ -37,6 +38,8 @@
                 <th>ações</th>
             </tr>
         </thead>
+        <tbody id=""></tbody>
     </table>
+    <script src="script.js"></script>
 </body>
 </html>
