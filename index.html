@@ -17,14 +17,14 @@
 </head>
 <body>
     <h1> Sitema de Achados e Perdidos</h1>
-    <from id="from-cadastro">
+    <form id="form-cadastro">
     <h3>cadastrar novo item encontrado</h3>
     <input type="text" id="titulo" placeholder="titulo do item (ex:garrafa azul)" required>
-    <input type="text" id="descricao" placehlder="descricao (cor, marca, detalhe...)">
+    <input type="text" id="descricao" placeholder="descricao (cor, marca, detalhe...)">
     <input type="text" id="local_encontrado" placeholder="local encontrado (ex:quadras)" required>
     <input type="date" id="data_encontro" required>
     <button type="submit"> cadastrar item</button>
-    </from>
+    </form>
 
     <table>
         <thead>
@@ -38,7 +38,7 @@
                 <th>ações</th>
             </tr>
         </thead>
-        <tbody id=""></tbody>
+        <tbody id="tabela-itens"></tbody>
     </table>
     <script src="script.js"></script>
 </body>

@@ -3,6 +3,7 @@ from flask_cors import CORS
 from conexao import conectar
 
 app = Flask(__name__)
+
 CORS(app) #libera o acesso do frontend HTML/JS
 
 #[R] READ - listar todos os itens cadastrados
@@ -92,7 +93,7 @@ def deletar_item(id):
     if linhas_afetadas == 0:
         return jsonify({"erro": "Item não encontrado."}), 404
     
-    return jsonify ({"mensagem:" "Item removido do sistema."}), 200
+    return jsonify ({"mensagem": "Item removido do sistema."}), 200
 
 if __name__ == "__main__":
     app.run(debug=True, port= 5000)

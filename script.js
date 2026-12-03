@@ -1,7 +1,7 @@
 const api_url = "http://localhost:5000/itens";
 document.addEventListener("DOMContentLoaded", () => {
     carregaritens();
-    document.getElementById("from-cadastro").addEventListener("submit", cadastraritem);
+    document.getElementById("form-cadastro").addEventListener("submit", cadastraritem);
 });
 async function carregaritens() {
     try {
@@ -32,11 +32,11 @@ async function carregaritens() {
             tabela.appendChild(tr);
         });
     } catch (erro) {
-        console.error("erro ao encontrar com a API do python:", erro);
+        console.error("erro ao conectar com a API do python:", erro);
     }
 }
 async function cadastraritem(evento) {
-    evento.preventdefault();
+    evento.preventDefault();
 
     const novoItem = {
         titulo: document.getElementById("titulo").value,
@@ -46,12 +46,12 @@ async function cadastraritem(evento) {
     };
     const resposta = await fetch(api_url, {
         method: "post",
-        headers: { "content-type": "applcation/json" },
-        body: JSON.stringify(novoitem)
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(novoItem)
     });
 
     if (resposta.ok) {
-        document.getElementById("from-cadrasto").reset();
+        document.getElementById("form-cadastro").reset();
         carregaritens();
     } else {
         const erro = await resposta.json();
@@ -65,7 +65,7 @@ async function devolveritem(id) {
 
     const resposta = await fetch(`${api_url}/${id}/devolver`, {
         method: "put",
-        heards: { "content-type": "application/json" },
+        hearders: { "content-type": "application/json" },
         body: JSON.stringify({ retirado_por: nomepessoa })
     });
 
